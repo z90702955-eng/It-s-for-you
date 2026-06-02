@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farny • Netflix Love Film</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:black;
+color:white;
+overflow:hidden;
+}
+
+section{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+opacity:0;
+transition:2s ease;
+position:absolute;
+width:100%;
+}
+
+section.active{
+opacity:1;
+}
+
+.card{
+max-width:800px;
+padding:30px;
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(20px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+h1{
+font-size:3rem;
+color:#ff4d8d;
+}
+
+p{
+line-height:1.9;
+white-space:pre-line;
+font-size:1.1rem;
+}
+
+/* Netflix intro */
+#intro{
+background:black;
+z-index:10;
+}
+
+.netflix{
+font-size:3rem;
+letter-spacing:5px;
+animation:zoom 2s ease forwards;
+}
+
+@keyframes zoom{
+from{transform:scale(1.2);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.fade{
+position:fixed;
+inset:0;
+background:radial-gradient(circle,rgba(255,0,100,0.15),transparent 60%);
+pointer-events:none;
+}
+
+.heart{
+position:fixed;
+color:#ff4d8d;
+animation:float linear forwards;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:999px;
+background:#ff4d8d;
+color:white;
+margin-top:15px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="fade"></div>
+
+<!-- NETFLIX INTRO -->
+<section id="intro" class="active">
+<div class="netflix">NETFLIX</div>
+</section>
+
+<!-- SCENE 1 -->
+<section id="s1">
+<div class="card">
+<h1>Episode 1</h1>
+<p>
+Some stories don’t start with words.
+
+They start with a feeling that cannot be explained.
+</p>
+</div>
+</section>
+
+<!-- SCENE 2 -->
+<section id="s2">
+<div class="card">
+<h1>Episode 2</h1>
+<p>
+There was a moment…
+
+when everything felt ordinary.
+
+Until Farny appeared.
+</p>
+</div>
+</section>
+
+<!-- SCENE 3 -->
+<section id="s3">
+<div class="card">
+<h1>Episode 3</h1>
+<p>
+And suddenly…
+
+ordinary days started feeling softer.
+</p>
+</div>
+</section>
+
+<!-- SCENE 4 -->
+<section id="s4">
+<div class="card">
+<h1>Episode 4</h1>
+<p>
+No big reason.
+
+No explanation.
+
+Just… someone becoming important.
+</p>
+</div>
+</section>
+
+<!-- SCENE 5 -->
+<section id="s5">
+<div class="card">
+<h1>Episode 5</h1>
+<p>
+And when you don’t say it out loud…
+
+you build it in something else.
+
+Like this.
+</p>
+</div>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+<div class="card">
+<h1>Final Episode</h1>
+<p id="finalText"></p>
+<h2 style="color:#ff4d8d;margin-top:15px;">— Zero ❤️</h2>
+</div>
+</section>
+
+<audio id="music" loop>
+<source src="YOUR_MP3.mp3">
+</audio>
+
+<button onclick="music()"
+style="position:fixed;top:10px;right:10px;z-index:999;">
+🎵 Play
+</button>
+
+<script>
+
+let scenes=["intro","s1","s2","s3","s4","s5","final"];
+let i=0;
+
+/* MUSIC */
+function music(){
+document.getElementById("music").play();
+}
+
+/* SCENE SWITCH */
+function showNext(){
+if(i>0)document.getElementById(scenes[i-1]).classList.remove("active");
+if(i<scenes.length){
+document.getElementById(scenes[i]).classList.add("active");
+i++;
+}
+}
+
+/* AUTO FLOW (IMPORTANT FOR 8–10 MIN) */
+function startFilm(){
+
+showNext(); // intro
+
+setTimeout(()=>showNext(),4000);
+setTimeout(()=>showNext(),12000);
+setTimeout(()=>showNext(),24000);
+setTimeout(()=>showNext(),38000);
+setTimeout(()=>showNext(),52000);
+setTimeout(()=>showNext(),70000);
+
+/* FINAL TEXT AFTER LONG DELAY */
+setTimeout(()=>{
+document.getElementById("finalText").innerText=
+`Farny,
+
+This is not a series.
+
+It is a collection of moments I could not say out loud.
+
+Some people become memories.
+
+Some become feelings.
+
+You became both.
+
+Happy Birthday ❤️`;
+
+},75000);
+
+/* HEARTS LOOP */
+setInterval(()=>{
+for(let i=0;i<20;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),10000);
+}
+},5000);
+
+}
+
+window.onload=startFilm;
+
+</script>
+
+</body>
+</html>
